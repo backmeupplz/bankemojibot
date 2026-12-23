@@ -1,4 +1,4 @@
-import { Bot, type Context } from 'grammy'
+import { Bot, InlineKeyboard, type Context } from 'grammy'
 import type { User } from 'grammy/types'
 import { COINS, START, openBank } from './bank'
 import { pollWithHandover } from './handover'
@@ -34,7 +34,15 @@ bot.use((ctx, next) => {
   return next()
 })
 
-bot.command(['start', 'help'], (ctx) => ctx.reply(help(ctx.from!.id)))
+// Private chats only: in groups the bot is a shared tool
+const plaintextButton = new InlineKeyboard().url(
+  '🔐 Plaintext: password manager',
+  'https://getplaintext.org/?utm_source=bankemojibot&utm_medium=telegram&utm_campaign=help-bankemojibot',
+)
+
+bot.command(['start', 'help'], (ctx) =>
+  ctx.reply(help(ctx.from!.id), { reply_markup: ctx.chat.type === 'private' ? plaintextButton : undefined }),
+)
 bot.command('balance', (ctx) => ctx.reply(`${name(ctx.from!)}, you have ${bank.balance(ctx.from!.id)} coins.`))
 bot.command('top', (ctx) => {
   const rows = bank.top(isGroup(ctx) ? ctx.chat.id : undefined)
