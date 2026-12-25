@@ -36,7 +36,7 @@ bot.use((ctx, next) => {
 
 // Private chats only: in groups the bot is a shared tool
 const plaintextButton = new InlineKeyboard().url(
-  '🔐 Plaintext: password manager',
+  '🔐 Post-quantum password manager',
   'https://getplaintext.org/?utm_source=bankemojibot&utm_medium=telegram&utm_campaign=help-bankemojibot',
 )
 
